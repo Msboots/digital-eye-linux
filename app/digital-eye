@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+base="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+case "${1:-settings}" in
+  start) exec /usr/bin/python3 "$base/eye-config.py" --start ;;
+  stop) systemctl --user stop digital-eye-linux.service 2>/dev/null || true ;;
+  toggle) if systemctl --user is-active --quiet digital-eye-linux.service; then "$0" stop; else "$0" start; fi ;;
+  settings)
+    if systemctl --user is-active --quiet digital-eye-linux-settings.service; then
+      wmctrl -a 'Digital Eye — настройки' || true
+    else
+      systemd-run --user --unit=digital-eye-linux-settings --collect --setenv=DISPLAY="${DISPLAY:-:0}" --setenv=XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}" /usr/bin/python3 "$base/eye-settings.py"
+    fi ;;
+  status) systemctl --user status digital-eye-linux.service --no-pager ;;
+  uninstall) exec "$base/uninstall.sh" ;;
+  *) echo "Use: digital-eye {start|stop|toggle|settings|status|uninstall}"; exit 2 ;;
+esac

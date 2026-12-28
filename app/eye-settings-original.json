@@ -1,0 +1,15 @@
+{
+  "monitor": "primary",
+  "shape": "almond",
+  "size": 425,
+  "fps": 30,
+  "opacity": 100,
+  "eye_scale": 32,
+  "mask_center": 42,
+  "idle_delay": 2.0,
+  "offset_x": 0,
+  "offset_y": 0,
+  "follow": true,
+  "green": 100,
+  "black": false
+}
